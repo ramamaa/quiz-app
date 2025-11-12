@@ -8,6 +8,7 @@ const ai = new GoogleGenAI({
 export async function POST(req: NextRequest) {
   try {
     const { prompt } = await req.json();
+
     if (!prompt) {
       return NextResponse.json(
         { error: "Prompt is required" },
@@ -16,9 +17,9 @@ export async function POST(req: NextRequest) {
     }
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      contents: prompt,
+      contents: `Please provide a concise summary of the following article: ${prompt} , with max word 60`,
     });
-
+    console.log(response.text, "text sum");
     return NextResponse.json({
       text: response.text,
     });
